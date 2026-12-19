@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797708820951,
+      "tag": "0000_restore_dentbridge_base",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797708836879,
+      "tag": "0001_restore_roles_and_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797708845630,
+      "tag": "0002_lock_restored_access_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797708848140,
+      "tag": "0003_secure_case_media_uploads",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797708850774,
+      "tag": "0004_mark_dentbridge_schema_restored",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797708853339,
+      "tag": "0005_add_dentbridge_testing_university",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797708855849,
+      "tag": "0006_create_handover_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797708858725,
+      "tag": "0007_separate_pulpal_apical_diagnoses",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797708861629,
+      "tag": "0008_enforce_university_isolation_for_every_case_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797708865341,
+      "tag": "0009_add_handover_confirmation_and_revision_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797709309418,
+      "tag": "0010_harden_access_and_add_three_cases",
+      "breakpoints": true
+    }
+  ]
+}
