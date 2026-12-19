@@ -33,7 +33,12 @@ function ResetPassword() {
     const { error: failed } = await supabase.auth.updateUser({ password });
     setBusy(false);
     if (failed) {
-      setError(tr("Choose a stronger password: at least 8 characters, and not one found in known data leaks.", "اختر كلمة مرور أقوى: 8 أحرف على الأقل وغير مسرّبة سابقًا."));
+      const m = failed.message.toLowerCase();
+      // Only a link from a reset or invitation email may set a password without the current one.
+      if (failed.code === "weak_password" || m.includes("weak") || m.includes("pwned") || m.includes("characters")) setError(tr("Choose a stronger password: at least 8 characters, and not one found in known data leaks.", "اختر كلمة مرور أقوى: 8 أحرف على الأقل وغير مسرّبة سابقًا."));
+      else if (failed.code === "same_password") setError(tr("Choose a password different from your current one.", "اختر كلمة مرور مختلفة عن الحالية."));
+      else if (failed.code === "current_password_required" || failed.code === "reauthentication_needed") setError(tr("For your security, a new password can only be set from the link in a reset email. Sign out, choose \"Forgot your password?\" and open the new link.", "لحمايتك، لا يمكن تعيين كلمة مرور جديدة إلا من الرابط في رسالة الاستعادة. سجّل الخروج، اختر «نسيت كلمة المرور؟» وافتح الرابط الجديد."));
+      else setError(tr("The password could not be saved. Please try again, or ask for a new link.", "تعذّر حفظ كلمة المرور. حاول مرة أخرى أو اطلب رابطًا جديدًا."));
       return;
     }
     await nav({ to: "/login" });
